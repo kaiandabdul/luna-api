@@ -1,5 +1,5 @@
 // Update a developer's profile. Only provide fields you want to update.
-query update verb=PUT {
+query developers_update verb=PUT {
   input {
     // Unique identifier of the developer to update
     uuid developer_id

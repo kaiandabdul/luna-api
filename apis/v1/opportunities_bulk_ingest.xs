@@ -1,5 +1,5 @@
 // Bulk ingest opportunities from various sources. Used for data population and external integrations.
-query bulk_ingest verb=POST {
+query opportunities_bulk_ingest verb=POST {
   input {
     // Source of the opportunity data
     enum source {

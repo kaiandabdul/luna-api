@@ -1,5 +1,5 @@
 // Track when a developer views or applies to an opportunity. Used for analytics and personalization.
-query track verb=POST {
+query matches_track verb=POST {
   input {
     // ID of the developer
     uuid developer_id
@@ -81,7 +81,7 @@ query track verb=POST {
     
       else {
         // Calculate match score for the new record
-        function.run "" {
+        function.run "matching/calculate_match_score" {
           input = {
             developer_skills             : $developer.skills
             developer_experience_level   : $developer.experience_level

@@ -1,5 +1,5 @@
 // Search and filter opportunities with optional smart matching when developer_id is provided.
-query search verb=GET {
+query opportunities_search verb=GET {
   input {
     // Comma-separated opportunity types to filter (hackathon,job,grant,scholarship,learning_resource,competition)
     text type? filters=trim
@@ -302,7 +302,7 @@ query search verb=GET {
         // Calculate match score for each opportunity
         foreach ($filtered_opportunities) {
           each as $opp {
-            function.run "" {
+            function.run "matching/calculate_match_score" {
               input = {
                 developer_skills             : $developer.skills
                 developer_experience_level   : $developer.experience_level

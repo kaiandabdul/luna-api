@@ -1,5 +1,5 @@
 // List all API keys for a developer. Requires developer_id parameter.
-query keys verb=GET {
+query auth_keys verb=GET {
   input {
     // Developer ID to list keys for
     uuid developer_id

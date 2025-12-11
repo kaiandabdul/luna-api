@@ -1,5 +1,5 @@
 // Generate a new API key for accessing the Developer Opportunity API. The key is only shown once at creation - save it securely.
-query generate_key verb=POST {
+query auth_generate_key verb=POST {
   input {
     // A friendly name for the API key (e.g., 'My Hackathon App')
     text name filters=trim|min:1|max:100

@@ -1,5 +1,5 @@
 // Get opportunities perfectly matched to a specific developer's profile, sorted by match score.
-query matching verb=GET {
+query opportunities_matching verb=GET {
   input {
     // Developer ID to match opportunities for
     uuid developer_id
@@ -170,7 +170,7 @@ query matching verb=GET {
   
     foreach ($filtered_opportunities) {
       each as $opp {
-        function.run "" {
+        function.run "matching/calculate_match_score" {
           input = {
             developer_skills             : $developer.skills
             developer_experience_level   : $developer.experience_level

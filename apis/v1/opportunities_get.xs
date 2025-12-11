@@ -1,5 +1,5 @@
 // Get detailed information about a specific opportunity.
-query get verb=GET {
+query opportunities_get verb=GET {
   input {
     // Unique identifier of the opportunity
     uuid opportunity_id

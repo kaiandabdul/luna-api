@@ -1,5 +1,5 @@
 // Register a new developer profile for personalized opportunity matching.
-query register verb=POST {
+query developers_register verb=POST {
   input {
     // Developer's email address (must be unique)
     email email filters=trim|lower {

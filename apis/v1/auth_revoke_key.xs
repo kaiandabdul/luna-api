@@ -1,5 +1,5 @@
 // Revoke an API key. The key will no longer be usable for authentication.
-query revoke_key verb=DELETE {
+query auth_revoke_key verb=DELETE {
   input {
     // ID of the API key to revoke
     uuid key_id

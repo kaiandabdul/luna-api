@@ -1,5 +1,5 @@
 // Get trending opportunities by views and applications. Useful for discovering popular opportunities.
-query top_opportunities verb=GET {
+query analytics_top_opportunities verb=GET {
   input {
     // Time period: day, week, month (default: week)
     text period?=week filters=trim

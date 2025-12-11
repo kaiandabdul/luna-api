@@ -1,5 +1,5 @@
 // Seed the database with sample opportunities. Use this endpoint to populate the database for demo/testing purposes.
-query seed verb=POST {
+query admin_seed verb=POST {
   input {
     // If true, deletes all existing opportunities before seeding
     bool clear_existing?

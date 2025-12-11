@@ -1,5 +1,5 @@
 // Retrieve a developer's profile by ID.
-query get verb=GET {
+query developers_get verb=GET {
   input {
     // Unique identifier of the developer
     uuid developer_id
