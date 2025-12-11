@@ -1,22 +1,22 @@
 {
-	"id": "3c84105a-23c1-4ba5-95f4-d0dce806da23",
+	"id": "11a2341a-6708-4b10-8b49-b2b6a7e12cba",
 	"name": "Luna API - Developer Opportunity Aggregator",
-	"timestamp": "2025-12-11T10:42:37.681Z",
+	"timestamp": "2025-12-11T14:42:47.800Z",
 	"collection_id": "50732844-cec54123-ff11-4f22-a27e-777b9000c688",
 	"folder_id": 0,
-	"environment_id": "50732844-974e9d69-4ddc-46b8-99f5-b28255f0361a",
+	"environment_id": "0",
 	"totalPass": 0,
 	"delay": 0,
 	"persist": true,
 	"status": "finished",
-	"startedAt": "2025-12-11T10:42:02.715Z",
+	"startedAt": "2025-12-11T14:42:20.905Z",
 	"totalFail": 0,
 	"results": [
 		{
 			"id": "6863fcbf-25e1-4004-a108-0752d88b2e01",
 			"name": "Seed Opportunities",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/admin_seed",
-			"time": 1703,
+			"time": 1952,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -24,7 +24,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				1703
+				1952
 			],
 			"allTests": [
 				{}
@@ -34,7 +34,7 @@
 			"id": "42d5ad5f-6eab-41cf-971b-5d460fd255ba",
 			"name": "TC 2.1.1 - Generate Public API Key",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/auth_generate_key",
-			"time": 402,
+			"time": 287,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -42,7 +42,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				402
+				287
 			],
 			"allTests": [
 				{}
@@ -52,7 +52,7 @@
 			"id": "ee7282c8-8b2c-4d8e-a561-e150f3728843",
 			"name": "TC 2.1.2 - Generate Key with Developer ID",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/auth_generate_key",
-			"time": 395,
+			"time": 306,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -60,7 +60,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				395
+				306
 			],
 			"allTests": [
 				{}
@@ -70,7 +70,7 @@
 			"id": "76bd0d1f-c954-45fb-be95-8985dd99ed0a",
 			"name": "TC 2.1.3 - Generate Key Invalid Developer",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/auth_generate_key",
-			"time": 368,
+			"time": 312,
 			"responseCode": {
 				"code": 400,
 				"name": "Bad Request"
@@ -78,7 +78,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				368
+				312
 			],
 			"allTests": [
 				{}
@@ -88,7 +88,7 @@
 			"id": "adc85f6a-eaa0-4592-8983-5429c91611ae",
 			"name": "TC 2.1.4 - Generate Key Invalid Rate Limit",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/auth_generate_key",
-			"time": 315,
+			"time": 312,
 			"responseCode": {
 				"code": 400,
 				"name": "Bad Request"
@@ -96,7 +96,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				315
+				312
 			],
 			"allTests": [
 				{}
@@ -106,60 +106,6 @@
 			"id": "4f51cd8a-6f48-4cc1-aa98-a7dacf4cd88c",
 			"name": "TC 2.2.1 - List Keys for Developer",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/auth_keys?developer_id=ab099c25-4c1b-4629-8295-828d6f961613",
-			"time": 493,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				493
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "13d1150a-6f2b-4f3c-a33e-50b8e3518ecb",
-			"name": "TC 2.3.1 - Revoke API Key",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/auth_revoke_key?key_id=5465fccc-ad1e-4f60-a950-1d52fa8d3c67",
-			"time": 352,
-			"responseCode": {
-				"code": 500,
-				"name": "Internal Server Error"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				352
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "d2e39021-e949-4e65-9e95-fa2750692699",
-			"name": "TC 3.1.1 - Register Valid Developer",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
-			"time": 308,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				308
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "0ab93881-dbac-4c32-bc9b-d53febc4363d",
-			"name": "TC 3.1.2 - Register Beginner Developer",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
 			"time": 310,
 			"responseCode": {
 				"code": 200,
@@ -175,18 +121,72 @@
 			]
 		},
 		{
-			"id": "b0ed21c4-0ccf-49c6-80d9-05338fc7d3db",
-			"name": "TC 3.1.3 - Register Expert Developer",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
-			"time": 301,
+			"id": "13d1150a-6f2b-4f3c-a33e-50b8e3518ecb",
+			"name": "TC 2.3.1 - Revoke API Key",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/auth_revoke_key?key_id=194e9570-d899-48d7-9790-6c5f27f9b961",
+			"time": 285,
 			"responseCode": {
-				"code": 200,
-				"name": "OK"
+				"code": 400,
+				"name": "Bad Request"
 			},
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				301
+				285
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "d2e39021-e949-4e65-9e95-fa2750692699",
+			"name": "TC 3.1.1 - Register Valid Developer",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
+			"time": 287,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				287
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "0ab93881-dbac-4c32-bc9b-d53febc4363d",
+			"name": "TC 3.1.2 - Register Beginner Developer",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
+			"time": 295,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				295
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "b0ed21c4-0ccf-49c6-80d9-05338fc7d3db",
+			"name": "TC 3.1.3 - Register Expert Developer",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
+			"time": 282,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				282
 			],
 			"allTests": [
 				{}
@@ -196,7 +196,7 @@
 			"id": "cba22c2d-b21a-4605-8554-90954a3bae6e",
 			"name": "TC 3.1.4 - Duplicate Email (Should Fail)",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
-			"time": 313,
+			"time": 274,
 			"responseCode": {
 				"code": 400,
 				"name": "Bad Request"
@@ -204,7 +204,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				313
+				274
 			],
 			"allTests": [
 				{}
@@ -214,7 +214,7 @@
 			"id": "64068484-efc4-4375-9abf-8df1092de166",
 			"name": "TC 3.1.5 - Empty Skills (Should Fail)",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
-			"time": 360,
+			"time": 303,
 			"responseCode": {
 				"code": 400,
 				"name": "Bad Request"
@@ -222,7 +222,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				360
+				303
 			],
 			"allTests": [
 				{}
@@ -232,7 +232,7 @@
 			"id": "a75f28eb-1215-4dc9-9ca0-71cfc797d3c6",
 			"name": "TC 3.2.1 - Get Developer",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_get?developer_id=ab099c25-4c1b-4629-8295-828d6f961613",
-			"time": 284,
+			"time": 277,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -240,7 +240,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				284
+				277
 			],
 			"allTests": [
 				{}
@@ -250,7 +250,7 @@
 			"id": "6b02c5fe-c9fa-4c57-af1d-cfbf82d98033",
 			"name": "TC 3.2.2 - Get Non-existent Developer",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_get?developer_id=00000000-0000-0000-0000-000000000000",
-			"time": 300,
+			"time": 307,
 			"responseCode": {
 				"code": 404,
 				"name": "Not Found"
@@ -258,7 +258,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				300
+				307
 			],
 			"allTests": [
 				{}
@@ -268,7 +268,7 @@
 			"id": "0afb31b5-4866-45e2-afb0-2e971d501e71",
 			"name": "TC 3.3.1 - Update Single Field",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_update",
-			"time": 671,
+			"time": 468,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -276,7 +276,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				671
+				468
 			],
 			"allTests": [
 				{}
@@ -286,7 +286,7 @@
 			"id": "d4c7bdf6-ba35-4c33-ba09-7be92fa5f067",
 			"name": "TC 3.3.2 - Update Multiple Fields",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_update",
-			"time": 387,
+			"time": 397,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -294,7 +294,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				387
+				397
 			],
 			"allTests": [
 				{}
@@ -304,7 +304,7 @@
 			"id": "5cc2ca63-4d62-4c3b-bfd8-f2116bac50af",
 			"name": "TC 4.1.1 - Basic Search",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search",
-			"time": 1272,
+			"time": 821,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -312,7 +312,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				1272
+				821
 			],
 			"allTests": [
 				{}
@@ -322,6 +322,312 @@
 			"id": "1746dde5-b6e7-4abe-a2f2-0a5ee4342290",
 			"name": "TC 4.1.2 - Filter by Type",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?type=hackathon,job",
+			"time": 631,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				631
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "e77933d3-81d2-4ee5-a7d5-b478f499b626",
+			"name": "TC 4.1.3 - Filter by Skills",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?skills=TypeScript,React",
+			"time": 502,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				502
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "9d4035bb-eeef-4f64-bcf5-c90f48ef5674",
+			"name": "TC 4.1.4 - Filter by Experience",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?experience_level=advanced",
+			"time": 491,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				491
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "f80df803-367c-4abf-86ca-39af2253c247",
+			"name": "TC 4.1.5 - Filter by Location",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?location=Remote",
+			"time": 1064,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				1064
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "15650b0f-af41-41f9-a3e5-2c01de4da8ba",
+			"name": "TC 4.1.6 - Remote Only",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?remote_only=true",
+			"time": 887,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				887
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "3c63126b-1ee5-416c-b6f8-04a85638c32d",
+			"name": "TC 4.1.8 - Smart Matching",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?developer_id=ab099c25-4c1b-4629-8295-828d6f961613&limit=5",
+			"time": 1237,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				1237
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "dc22210a-cb54-445a-822d-a056d6654541",
+			"name": "TC 4.1.9 - Sort by Deadline",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?sort_by=deadline",
+			"time": 1045,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				1045
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "549e8b86-2ab6-4c8d-a374-fa663f07b6f8",
+			"name": "TC 4.1.10 - Sort by Created",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?sort_by=created_at",
+			"time": 930,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				930
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "602065b5-2465-4ba9-a1be-c12beb32c932",
+			"name": "TC 4.1.11 - Pagination",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?limit=10&offset=10",
+			"time": 589,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				589
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "2b32ff97-e231-4856-a975-8003f04106f1",
+			"name": "TC 4.1.12 - Multiple Filters",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?type=hackathon&skills=Python&remote_only=true",
+			"time": 354,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				354
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "764aefb2-d38a-4174-b080-8e2b53ae2316",
+			"name": "TC 4.2.1 - Get Opportunity",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_get?opportunity_id=6e8c5f3d-e310-4e01-866e-794645629efe",
+			"time": 283,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				283
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "1571c6eb-6c55-4384-8aea-9340987493d1",
+			"name": "TC 4.2.3 - Get Non-existent Opportunity",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_get?opportunity_id=00000000-0000-0000-0000-000000000000",
+			"time": 274,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				274
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "0738811a-a44e-4bd4-b675-04308dbc3e1f",
+			"name": "TC 4.3.1 - Get Matching Opportunities",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_matching?developer_id=ab099c25-4c1b-4629-8295-828d6f961613",
+			"time": 1096,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				1096
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "7845607d-ef09-4106-ab90-6f7a06cd59e5",
+			"name": "TC 4.3.3 - Custom Min Score",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_matching?developer_id=ab099c25-4c1b-4629-8295-828d6f961613&min_match_score=30",
+			"time": 1586,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				1586
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "67c64ac7-e8b7-46d2-a1f9-6a6b984cffd4",
+			"name": "TC 6.1.1 - Track View Action",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/matches_track",
+			"time": 281,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				281
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "ed07cdf5-2c68-41ee-a658-5b2ad59d9440",
+			"name": "TC 6.1.3 - Track Apply Action",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/matches_track",
+			"time": 308,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				308
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "e0a5bdf7-ef55-460c-b16a-f4ebfeb4100e",
+			"name": "TC 6.2.1 - Top Opportunities (Week)",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/analytics_top_opportunities",
+			"time": 833,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				833
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "21dda021-5300-460f-928a-8ebf93885e50",
+			"name": "TC 6.2.2 - Top Opportunities (Day)",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/analytics_top_opportunities?period=day",
 			"time": 893,
 			"responseCode": {
 				"code": 200,
@@ -337,316 +643,10 @@
 			]
 		},
 		{
-			"id": "e77933d3-81d2-4ee5-a7d5-b478f499b626",
-			"name": "TC 4.1.3 - Filter by Skills",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?skills=TypeScript,React",
-			"time": 550,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				550
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "9d4035bb-eeef-4f64-bcf5-c90f48ef5674",
-			"name": "TC 4.1.4 - Filter by Experience",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?experience_level=advanced",
-			"time": 866,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				866
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "f80df803-367c-4abf-86ca-39af2253c247",
-			"name": "TC 4.1.5 - Filter by Location",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?location=Remote",
-			"time": 1111,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				1111
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "15650b0f-af41-41f9-a3e5-2c01de4da8ba",
-			"name": "TC 4.1.6 - Remote Only",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?remote_only=true",
-			"time": 2187,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				2187
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "3c63126b-1ee5-416c-b6f8-04a85638c32d",
-			"name": "TC 4.1.8 - Smart Matching",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?developer_id=ab099c25-4c1b-4629-8295-828d6f961613&limit=5",
-			"time": 2079,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				2079
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "dc22210a-cb54-445a-822d-a056d6654541",
-			"name": "TC 4.1.9 - Sort by Deadline",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?sort_by=deadline",
-			"time": 1178,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				1178
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "549e8b86-2ab6-4c8d-a374-fa663f07b6f8",
-			"name": "TC 4.1.10 - Sort by Created",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?sort_by=created_at",
-			"time": 1180,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				1180
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "602065b5-2465-4ba9-a1be-c12beb32c932",
-			"name": "TC 4.1.11 - Pagination",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?limit=10&offset=10",
-			"time": 684,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				684
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "2b32ff97-e231-4856-a975-8003f04106f1",
-			"name": "TC 4.1.12 - Multiple Filters",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?type=hackathon&skills=Python&remote_only=true",
-			"time": 385,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				385
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "764aefb2-d38a-4174-b080-8e2b53ae2316",
-			"name": "TC 4.2.1 - Get Opportunity",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_get?opportunity_id=",
-			"time": 275,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				275
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "1571c6eb-6c55-4384-8aea-9340987493d1",
-			"name": "TC 4.2.3 - Get Non-existent Opportunity",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_get?opportunity_id=00000000-0000-0000-0000-000000000000",
-			"time": 357,
-			"responseCode": {
-				"code": 404,
-				"name": "Not Found"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				357
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "0738811a-a44e-4bd4-b675-04308dbc3e1f",
-			"name": "TC 4.3.1 - Get Matching Opportunities",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_matching?developer_id=ab099c25-4c1b-4629-8295-828d6f961613",
-			"time": 337,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				337
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "7845607d-ef09-4106-ab90-6f7a06cd59e5",
-			"name": "TC 4.3.3 - Custom Min Score",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_matching?developer_id=ab099c25-4c1b-4629-8295-828d6f961613&min_match_score=30",
-			"time": 288,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				288
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "67c64ac7-e8b7-46d2-a1f9-6a6b984cffd4",
-			"name": "TC 6.1.1 - Track View Action",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/matches_track",
-			"time": 440,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				440
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "ed07cdf5-2c68-41ee-a658-5b2ad59d9440",
-			"name": "TC 6.1.3 - Track Apply Action",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/matches_track",
-			"time": 314,
-			"responseCode": {
-				"code": 400,
-				"name": "Bad Request"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				314
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "e0a5bdf7-ef55-460c-b16a-f4ebfeb4100e",
-			"name": "TC 6.2.1 - Top Opportunities (Week)",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/analytics_top_opportunities",
-			"time": 1171,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				1171
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
-			"id": "21dda021-5300-460f-928a-8ebf93885e50",
-			"name": "TC 6.2.2 - Top Opportunities (Day)",
-			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/analytics_top_opportunities?period=day",
-			"time": 1183,
-			"responseCode": {
-				"code": 200,
-				"name": "OK"
-			},
-			"tests": {},
-			"testPassFailCounts": {},
-			"times": [
-				1183
-			],
-			"allTests": [
-				{}
-			]
-		},
-		{
 			"id": "660cb190-1970-4f34-a464-74d105deb95e",
 			"name": "TC 6.2.4 - Top Opportunities by Type",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/analytics_top_opportunities?type=hackathon",
-			"time": 762,
+			"time": 407,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -654,7 +654,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				762
+				407
 			],
 			"allTests": [
 				{}
@@ -664,7 +664,7 @@
 			"id": "2b0ed835-9fac-44fe-8e9e-953f214109be",
 			"name": "TC 7.1.1 - Bulk Ingest Valid",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_bulk_ingest",
-			"time": 509,
+			"time": 379,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -672,7 +672,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				509
+				379
 			],
 			"allTests": [
 				{}
@@ -682,7 +682,7 @@
 			"id": "d2c3d4ca-fa91-437a-b723-8be7d9887c1b",
 			"name": "TC 7.1.5 - Bulk Ingest Empty (Should Fail)",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_bulk_ingest",
-			"time": 507,
+			"time": 274,
 			"responseCode": {
 				"code": 400,
 				"name": "Bad Request"
@@ -690,7 +690,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				507
+				274
 			],
 			"allTests": [
 				{}
@@ -700,7 +700,7 @@
 			"id": "fe015b5d-15b8-4e0a-a146-c211d563b53f",
 			"name": "TC 8.1.1 - Invalid UUID Format",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_get?developer_id=invalid-uuid",
-			"time": 277,
+			"time": 601,
 			"responseCode": {
 				"code": 400,
 				"name": "Bad Request"
@@ -708,7 +708,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				277
+				601
 			],
 			"allTests": [
 				{}
@@ -718,7 +718,7 @@
 			"id": "8d9834de-60cb-4720-9869-25e296f9a283",
 			"name": "TC 8.1.3 - Invalid Email",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
-			"time": 297,
+			"time": 270,
 			"responseCode": {
 				"code": 400,
 				"name": "Bad Request"
@@ -726,7 +726,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				297
+				270
 			],
 			"allTests": [
 				{}
@@ -736,7 +736,7 @@
 			"id": "ba396294-9eaf-4852-a7de-497d3bea242e",
 			"name": "TC 8.1.5 - Exceeding Max Limit",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?limit=200",
-			"time": 331,
+			"time": 289,
 			"responseCode": {
 				"code": 400,
 				"name": "Bad Request"
@@ -744,7 +744,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				331
+				289
 			],
 			"allTests": [
 				{}
@@ -754,7 +754,7 @@
 			"id": "f31e768d-c749-4aac-a8dc-ba00cfc0b51c",
 			"name": "TC 8.2.5 - No Matching Results",
 			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?skills=NonExistentSkill123",
-			"time": 327,
+			"time": 329,
 			"responseCode": {
 				"code": 200,
 				"name": "OK"
@@ -762,7 +762,7 @@
 			"tests": {},
 			"testPassFailCounts": {},
 			"times": [
-				327
+				329
 			],
 			"allTests": [
 				{}
@@ -770,7 +770,7 @@
 		}
 	],
 	"count": 1,
-	"totalTime": 27022,
+	"totalTime": 23308,
 	"collection": {
 		"requests": [
 			{

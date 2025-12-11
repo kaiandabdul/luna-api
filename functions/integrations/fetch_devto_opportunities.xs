@@ -36,15 +36,15 @@ function "integrations/fetch_devto_opportunities" {
           timeout = 30
         } as $api_result
       
-        // Validate response exists
+        // Validate response exists - $api_result IS the response body directly
         conditional {
-          if ($api_result.response == null) {
+          if ($api_result == null || ($api_result|count) == 0) {
             var.update $api_error {
               value = true
             }
           
             var.update $api_error_message {
-              value = "DEV.to API returned null response"
+              value = "DEV.to API returned empty response"
             }
           }
         }
@@ -77,10 +77,14 @@ function "integrations/fetch_devto_opportunities" {
       }
     }
   
-    // Get the response body - api.request returns {response: {result: data}}
+    // Get the response body - api.request returns parsed JSON directly to $api_result
     // DEV.to returns array directly
     var $devto_response {
-      value = $api_result.response.result|safe_array
+      value = $api_result|safe_array
+    }
+  
+    debug.log {
+      value = "DEV.to API response count: " ~ ($devto_response|count)
     }
   
     // Transform articles into opportunities
@@ -104,9 +108,9 @@ function "integrations/fetch_devto_opportunities" {
             // Skip articles without sufficient content
             conditional {
               if ($article.title != null && ($article.title|strlen) > 0) {
-                // Extract skills from tags
+                // Extract skills from tags - tag_list is already an array
                 var $skills {
-                  value = $article.tag_list|first_notempty:[]
+                  value = $article.tag_list|safe_array
                 }
               
                 // Create opportunity object
@@ -117,7 +121,7 @@ function "integrations/fetch_devto_opportunities" {
                     description              : $article.description|first_notempty:"No description available"
                     required_skills          : $skills
                     experience_level_required: "any"
-                    category                 : $skills
+                    category                 : $article.tag_list|safe_array
                     location                 : "Remote"
                     remote_eligible          : true
                     deadline                 : null

@@ -30,15 +30,15 @@ function "integrations/fetch_remoteok_jobs" {
           timeout = 30
         } as $api_result
       
-        // Validate response exists
+        // Validate response exists - $api_result IS the response body directly
         conditional {
-          if ($api_result.response == null) {
+          if ($api_result == null || ($api_result|count) == 0) {
             var.update $api_error {
               value = true
             }
           
             var.update $api_error_message {
-              value = "RemoteOK API returned null response"
+              value = "RemoteOK API returned empty response"
             }
           }
         }
@@ -71,10 +71,14 @@ function "integrations/fetch_remoteok_jobs" {
       }
     }
   
-    // Get the response body - api.request returns {response: {result: data}}
+    // Get the response body - api.request returns parsed JSON directly to $api_result
     // RemoteOK returns array with first item being legal notice
     var $remoteok_response {
-      value = $api_result.response.result|safe_array
+      value = $api_result|safe_array
+    }
+  
+    debug.log {
+      value = "RemoteOK API response count: " ~ ($remoteok_response|count)
     }
   
     // Transform jobs into opportunities
@@ -98,9 +102,9 @@ function "integrations/fetch_remoteok_jobs" {
             // Only process if under limit and job has position (skip first legal notice item)
             conditional {
               if ($processed < $input.limit && $job.position != null && ($job.position|strlen) > 0) {
-                // Extract skills from tags
+                // Extract skills from tags - tags is already an array
                 var $skills {
-                  value = $job.tags|first_notempty:[]
+                  value = $job.tags|safe_array
                 }
               
                 // Build description - handle null safely
@@ -127,7 +131,7 @@ function "integrations/fetch_remoteok_jobs" {
                     description              : $description
                     required_skills          : $skills
                     experience_level_required: "intermediate"
-                    category                 : $skills
+                    category                 : $job.tags|safe_array
                     location                 : $job.location|first_notempty:"Remote"
                     remote_eligible          : true
                     deadline                 : null
