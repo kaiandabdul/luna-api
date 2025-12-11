@@ -56,7 +56,6 @@ query analytics_top_opportunities verb=GET {
     // Query opportunities - filter by type if provided
     // Get opportunities sorted by views
     db.query opportunities {
-      where = $db.opportunities.expires_at ==? null || $db.opportunities.expires_at > "now"
       sort = {opportunities.view_count: "desc"}
       return = {type: "list"}
     } as $all_opportunities

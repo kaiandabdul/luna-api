@@ -5,7 +5,7 @@ function "matching/calculate_match_score" {
     text[] developer_skills
   
     // Developer's experience level: beginner, intermediate, advanced, expert
-    text developer_experience_level
+    text developer_experience_level?
   
     // Array of developer's interests
     text[] developer_interests

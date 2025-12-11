@@ -5,7 +5,7 @@ query developers_update verb=PUT {
     uuid developer_id
   
     // Developer's full name
-    text name? filters=trim|min:1|max:200
+    text name? filters=trim|max:200
   
     // Array of skills
     text[] skills? filters=trim

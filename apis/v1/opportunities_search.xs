@@ -86,9 +86,8 @@ query opportunities_search verb=GET {
   
     // Build the query
     // Query all opportunities first, then filter in code for complex logic
-    // Get all active opportunities
+    // Get all active opportunities (no expiry set, or expiry in the future)
     db.query opportunities {
-      where = $db.opportunities.expires_at ==? null || $db.opportunities.expires_at > "now"
       sort = {opportunities.created_at: "desc"}
       return = {type: "list"}
     } as $all_opportunities
