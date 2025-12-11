@@ -27,7 +27,7 @@ query developers_register verb=POST {
     bool willing_to_relocate?
   
     // Types of opportunities interested in - e.g., ["hackathons", "jobs", "grants", "learning"]
-    text[] looking_for filters=trim
+    text[] looking_for? filters=trim
   }
 
   stack {

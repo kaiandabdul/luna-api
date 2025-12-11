@@ -381,6 +381,31 @@
           "200": { "description": "Seeding complete" }
         }
       }
+    },
+    "/admin_sync_sources": {
+      "post": {
+        "tags": ["Admin"],
+        "summary": "Sync opportunities from external data sources",
+        "description": "Triggers synchronization from configured external data sources (DEV.to and RemoteOK). Returns results for each source including counts and any errors encountered.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SyncSourcesRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sync completed (may include partial failures)",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SyncSourcesResponse" }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -565,6 +590,75 @@
           "name": { "type": "string" },
           "rate_limit": { "type": "integer" },
           "message": { "type": "string" }
+        }
+      },
+      "SyncSourcesRequest": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["all", "devto", "remoteok"],
+            "default": "all",
+            "description": "Which data source to sync: 'all' syncs both, 'devto' syncs DEV.to only, 'remoteok' syncs RemoteOK only"
+          },
+          "devto_tag": {
+            "type": "string",
+            "default": "hackathon",
+            "description": "Tag to search for on DEV.to (only used when source is 'devto' or 'all')"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 30,
+            "description": "Maximum items to fetch per source"
+          }
+        }
+      },
+      "SyncSourcesResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "sources_synced": {
+            "type": "integer",
+            "description": "Number of sources that were synced"
+          },
+          "total_ingested": {
+            "type": "integer",
+            "description": "Total number of opportunities ingested across all sources"
+          },
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/SyncSourceResult" },
+            "description": "Results for each source synced"
+          },
+          "message": { "type": "string" }
+        }
+      },
+      "SyncSourceResult": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["dev_community", "remoteok"],
+            "description": "The data source identifier"
+          },
+          "articles_found": {
+            "type": "integer",
+            "description": "Number of articles found (DEV.to only)"
+          },
+          "jobs_found": {
+            "type": "integer",
+            "description": "Number of jobs found (RemoteOK only)"
+          },
+          "ingested_count": {
+            "type": "integer",
+            "description": "Number of opportunities successfully ingested"
+          },
+          "error": {
+            "type": "string",
+            "description": "Error message if the source sync failed"
+          }
         }
       }
     },

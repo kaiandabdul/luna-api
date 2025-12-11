@@ -60,6 +60,7 @@ table opportunities {
         "producthunt"
         "external_api"
         "manual"
+        "remoteok"
       ]
     
     }

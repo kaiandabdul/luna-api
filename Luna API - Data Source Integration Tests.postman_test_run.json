@@ -1,0 +1,398 @@
+{
+	"id": "d7c2ad7c-43ef-46d2-a3da-7077ce8bfe22",
+	"name": "Luna API - Data Source Integration Tests",
+	"timestamp": "2025-12-11T14:18:47.093Z",
+	"collection_id": "50732844-7b28fefa-c43b-43ba-8947-66b738bf65c3",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 21,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-12-11T14:18:32.214Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "521d26b8-84c0-4621-a72d-c74a946f8be4",
+			"name": "1. Sync All Sources",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/admin_sync_sources",
+			"time": 2778,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"Response has success true": true,
+				"Response has results array": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has success true": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has results array": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2778
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"Response has success true": true,
+					"Response has results array": true
+				}
+			]
+		},
+		{
+			"id": "53829939-c860-4edb-927f-f7db84ad01d8",
+			"name": "2. Sync DEV.to Only",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/admin_sync_sources",
+			"time": 524,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"Response has dev_community source": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has dev_community source": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				524
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"Response has dev_community source": true
+				}
+			]
+		},
+		{
+			"id": "4fa83292-e8ef-48aa-90c0-32aa11a13b25",
+			"name": "3. Sync RemoteOK Only",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/admin_sync_sources",
+			"time": 913,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"Response has remoteok source": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has remoteok source": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				913
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"Response has remoteok source": true
+				}
+			]
+		},
+		{
+			"id": "344bdb05-5bd8-459e-a1eb-a8d35b37d7d1",
+			"name": "4. Search All Opportunities",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?limit=20",
+			"time": 910,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"Has opportunities": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Has opportunities": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				910
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"Has opportunities": true
+				}
+			]
+		},
+		{
+			"id": "a3c4819c-4e6b-4f58-8660-b7059db713e6",
+			"name": "5. Search Jobs Only",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?type=job&limit=10",
+			"time": 456,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"All results are jobs": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"All results are jobs": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				456
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"All results are jobs": true
+				}
+			]
+		},
+		{
+			"id": "2d5bf203-6641-4864-8e2e-ce5aa8dab81a",
+			"name": "6. Search Hackathons Only",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?type=hackathon&limit=10",
+			"time": 439,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"All results are hackathons": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"All results are hackathons": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				439
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"All results are hackathons": true
+				}
+			]
+		},
+		{
+			"id": "32b5526b-2c0c-4b87-bede-1bb1926cfa85",
+			"name": "7. Register Developer (MCP: register_developer)",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register",
+			"time": 322,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"Developer created": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Developer created": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				322
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"Developer created": true
+				}
+			]
+		},
+		{
+			"id": "71a41f7a-606f-4a9c-b546-8a17aa3a2805",
+			"name": "8. Get Developer Profile (MCP: get_developer_profile)",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_get?developer_id=3c18ebba-c9cb-42e9-805a-6d0fbc32589d",
+			"time": 284,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"Has developer data": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Has developer data": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				284
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"Has developer data": true
+				}
+			]
+		},
+		{
+			"id": "11034c86-6b71-4ec0-b18d-6b47e1884962",
+			"name": "9. Get Matched Opportunities (MCP: get_matched_opportunities)",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_matching?developer_id=3c18ebba-c9cb-42e9-805a-6d0fbc32589d&limit=5",
+			"time": 1541,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"Has matches with scores": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Has matches with scores": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1541
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"Has matches with scores": true
+				}
+			]
+		},
+		{
+			"id": "5ebc205a-1931-45d3-8f63-5af53350cd2d",
+			"name": "10. Search Opportunities (MCP: search_opportunities)",
+			"url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?skills=Python&developer_id=3c18ebba-c9cb-42e9-805a-6d0fbc32589d&limit=5",
+			"time": 659,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200": true,
+				"Has opportunities": true
+			},
+			"testPassFailCounts": {
+				"Status is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Has opportunities": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				659
+			],
+			"allTests": [
+				{
+					"Status is 200": true,
+					"Has opportunities": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 8826,
+	"collection": {
+		"requests": [
+			{
+				"id": "521d26b8-84c0-4621-a72d-c74a946f8be4",
+				"method": "POST"
+			},
+			{
+				"id": "53829939-c860-4edb-927f-f7db84ad01d8",
+				"method": "POST"
+			},
+			{
+				"id": "4fa83292-e8ef-48aa-90c0-32aa11a13b25",
+				"method": "POST"
+			},
+			{
+				"id": "344bdb05-5bd8-459e-a1eb-a8d35b37d7d1",
+				"method": "GET"
+			},
+			{
+				"id": "a3c4819c-4e6b-4f58-8660-b7059db713e6",
+				"method": "GET"
+			},
+			{
+				"id": "2d5bf203-6641-4864-8e2e-ce5aa8dab81a",
+				"method": "GET"
+			},
+			{
+				"id": "32b5526b-2c0c-4b87-bede-1bb1926cfa85",
+				"method": "POST"
+			},
+			{
+				"id": "71a41f7a-606f-4a9c-b546-8a17aa3a2805",
+				"method": "GET"
+			},
+			{
+				"id": "11034c86-6b71-4ec0-b18d-6b47e1884962",
+				"method": "GET"
+			},
+			{
+				"id": "5ebc205a-1931-45d3-8f63-5af53350cd2d",
+				"method": "GET"
+			}
+		]
+	}
+}
