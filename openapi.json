@@ -1,0 +1,602 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Developer Opportunity Aggregator API",
+    "description": "A searchable, intelligent API that aggregates and matches tech opportunities (hackathons, scholarships, grants, job listings, learning resources) to developers based on their skills, experience level, and interests. Uses AI-driven matching logic to rank opportunities by relevance.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Luna API Support",
+      "url": "https://github.com/yourusername/luna-api"
+    },
+    "license": {
+      "name": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1",
+      "description": "Production server"
+    }
+  ],
+  "tags": [
+    { "name": "Developers", "description": "Developer profile management" },
+    {
+      "name": "Opportunities",
+      "description": "Opportunity search and matching"
+    },
+    { "name": "Authentication", "description": "API key management" },
+    { "name": "Analytics", "description": "Tracking and analytics" },
+    { "name": "Admin", "description": "Administrative operations" }
+  ],
+  "paths": {
+    "/developers_register": {
+      "post": {
+        "tags": ["Developers"],
+        "summary": "Register a new developer",
+        "description": "Create a developer profile for personalized opportunity matching",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DeveloperRegistration" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Developer created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeveloperCreatedResponse"
+                }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" }
+        }
+      }
+    },
+    "/developers_get": {
+      "get": {
+        "tags": ["Developers"],
+        "summary": "Get developer profile",
+        "parameters": [
+          {
+            "name": "developer_id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Developer profile",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Developer" }
+              }
+            }
+          },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/developers_update": {
+      "put": {
+        "tags": ["Developers"],
+        "summary": "Update developer profile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DeveloperUpdate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Profile updated",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UpdateResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/opportunities_search": {
+      "get": {
+        "tags": ["Opportunities"],
+        "summary": "Search opportunities",
+        "description": "Search and filter opportunities with optional smart matching when developer_id is provided",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Comma-separated types: hackathon,job,grant,scholarship,learning_resource,competition"
+          },
+          {
+            "name": "skills",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Comma-separated skills to filter by"
+          },
+          {
+            "name": "experience_level",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["beginner", "intermediate", "advanced", "expert"]
+            }
+          },
+          { "name": "location", "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "remote_only",
+            "in": "query",
+            "schema": { "type": "boolean" }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["relevance", "deadline", "created_at"]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 20, "maximum": 100 }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": { "type": "integer", "default": 0 }
+          },
+          {
+            "name": "developer_id",
+            "in": "query",
+            "schema": { "type": "string", "format": "uuid" },
+            "description": "Enables smart matching with match scores"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SearchResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/opportunities_get": {
+      "get": {
+        "tags": ["Opportunities"],
+        "summary": "Get opportunity details",
+        "parameters": [
+          {
+            "name": "opportunity_id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Opportunity details",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Opportunity" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/opportunities_matching": {
+      "get": {
+        "tags": ["Opportunities"],
+        "summary": "Get matched opportunities for developer",
+        "description": "Returns opportunities ranked by match score based on developer's profile",
+        "parameters": [
+          {
+            "name": "developer_id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          { "name": "type", "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "min_match_score",
+            "in": "query",
+            "schema": { "type": "number", "default": 50 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 25 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matched opportunities",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MatchingResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/opportunities_bulk_ingest": {
+      "post": {
+        "tags": ["Admin"],
+        "summary": "Bulk ingest opportunities",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BulkIngestRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ingestion result",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BulkIngestResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/matches_track": {
+      "post": {
+        "tags": ["Analytics"],
+        "summary": "Track developer action",
+        "description": "Track when a developer views or applies to an opportunity",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/TrackRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Action tracked" }
+        }
+      }
+    },
+    "/analytics_top_opportunities": {
+      "get": {
+        "tags": ["Analytics"],
+        "summary": "Get top opportunities",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["day", "week", "month"],
+              "default": "week"
+            }
+          },
+          { "name": "type", "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 10 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Top opportunities by engagement" }
+        }
+      }
+    },
+    "/auth_generate_key": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Generate API key",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GenerateKeyRequest" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "API key created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiKeyResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth_keys": {
+      "get": {
+        "tags": ["Authentication"],
+        "summary": "List API keys for developer",
+        "parameters": [
+          {
+            "name": "developer_id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "List of API keys" }
+        }
+      }
+    },
+    "/auth_revoke_key": {
+      "delete": {
+        "tags": ["Authentication"],
+        "summary": "Revoke API key",
+        "parameters": [
+          {
+            "name": "key_id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Key revoked" }
+        }
+      }
+    },
+    "/admin_seed": {
+      "post": {
+        "tags": ["Admin"],
+        "summary": "Seed sample opportunities",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "clear_existing": { "type": "boolean", "default": false }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Seeding complete" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DeveloperRegistration": {
+        "type": "object",
+        "required": [
+          "email",
+          "name",
+          "skills",
+          "experience_level",
+          "interests"
+        ],
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "name": { "type": "string" },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "experience_level": {
+            "type": "string",
+            "enum": ["beginner", "intermediate", "advanced", "expert"]
+          },
+          "interests": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "location": { "type": "string" },
+          "willing_to_relocate": { "type": "boolean" },
+          "looking_for": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "DeveloperCreatedResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "developer_id": { "type": "string", "format": "uuid" },
+          "message": { "type": "string" }
+        }
+      },
+      "Developer": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "email": { "type": "string" },
+          "name": { "type": "string" },
+          "skills": { "type": "array", "items": { "type": "string" } },
+          "experience_level": { "type": "string" },
+          "interests": { "type": "array", "items": { "type": "string" } },
+          "location": { "type": "string" },
+          "willing_to_relocate": { "type": "boolean" },
+          "looking_for": { "type": "array", "items": { "type": "string" } },
+          "created_at": { "type": "integer" },
+          "updated_at": { "type": "integer" }
+        }
+      },
+      "DeveloperUpdate": {
+        "type": "object",
+        "required": ["developer_id"],
+        "properties": {
+          "developer_id": { "type": "string", "format": "uuid" },
+          "name": { "type": "string" },
+          "skills": { "type": "array", "items": { "type": "string" } },
+          "experience_level": { "type": "string" },
+          "interests": { "type": "array", "items": { "type": "string" } },
+          "location": { "type": "string" },
+          "willing_to_relocate": { "type": "boolean" },
+          "looking_for": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "UpdateResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "message": { "type": "string" },
+          "updated_fields": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "Opportunity": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "title": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "hackathon",
+              "job",
+              "grant",
+              "scholarship",
+              "learning_resource",
+              "competition"
+            ]
+          },
+          "description": { "type": "string" },
+          "required_skills": { "type": "array", "items": { "type": "string" } },
+          "experience_level_required": { "type": "string" },
+          "category": { "type": "array", "items": { "type": "string" } },
+          "location": { "type": "string" },
+          "remote_eligible": { "type": "boolean" },
+          "deadline": { "type": "integer" },
+          "prize_pool": { "type": "number" },
+          "application_url": { "type": "string" },
+          "source": { "type": "string" },
+          "view_count": { "type": "integer" },
+          "created_at": { "type": "integer" }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "total_count": { "type": "integer" },
+          "returned_count": { "type": "integer" },
+          "offset": { "type": "integer" },
+          "opportunities": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Opportunity" }
+          }
+        }
+      },
+      "MatchingResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "developer_id": { "type": "string" },
+          "developer_name": { "type": "string" },
+          "total_matches": { "type": "integer" },
+          "min_match_score": { "type": "number" },
+          "matches": { "type": "array", "items": { "type": "object" } }
+        }
+      },
+      "BulkIngestRequest": {
+        "type": "object",
+        "required": ["source", "opportunities"],
+        "properties": {
+          "source": { "type": "string" },
+          "opportunities": {
+            "type": "array",
+            "items": { "type": "object" },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        }
+      },
+      "BulkIngestResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "ingested_count": { "type": "integer" },
+          "failed_count": { "type": "integer" },
+          "message": { "type": "string" }
+        }
+      },
+      "TrackRequest": {
+        "type": "object",
+        "required": ["developer_id", "opportunity_id", "action"],
+        "properties": {
+          "developer_id": { "type": "string", "format": "uuid" },
+          "opportunity_id": { "type": "string", "format": "uuid" },
+          "action": { "type": "string", "enum": ["viewed", "applied"] }
+        }
+      },
+      "GenerateKeyRequest": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "rate_limit": { "type": "integer", "default": 100 },
+          "developer_id": { "type": "string", "format": "uuid" }
+        }
+      },
+      "ApiKeyResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "api_key": { "type": "string" },
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "rate_limit": { "type": "integer" },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "string" },
+                "message": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "string" },
+                "message": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
