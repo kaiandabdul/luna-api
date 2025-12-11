@@ -47,7 +47,6 @@ query opportunities_matching verb=GET {
     // Get all active opportunities
     // Get all active opportunities
     db.query opportunities {
-      where = $db.opportunities.expires_at ==? null || $db.opportunities.expires_at > "now"
       sort = {opportunities.created_at: "desc"}
       return = {type: "list"}
     } as $all_opportunities

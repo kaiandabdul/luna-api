@@ -1,0 +1,427 @@
+{
+  "info": {
+    "name": "Luna API - Developer Opportunity Aggregator",
+    "description": "Comprehensive test collection for the Developer Opportunity Aggregator API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1" },
+    { "key": "developer_id", "value": "" },
+    { "key": "opportunity_id", "value": "" },
+    { "key": "api_key_id", "value": "" },
+    { "key": "api_key", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Setup & Seed",
+      "item": [
+        {
+          "name": "Seed Opportunities",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin_seed",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"clear_existing\": true}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Authentication",
+      "item": [
+        {
+          "name": "TC 2.1.1 - Generate Public API Key",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth_generate_key",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Test Public Key\", \"rate_limit\": 100}"
+            }
+          }
+        },
+        {
+          "name": "TC 2.1.2 - Generate Key with Developer ID",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth_generate_key",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Developer Key\", \"rate_limit\": 1000, \"developer_id\": \"{{developer_id}}\"}"
+            }
+          }
+        },
+        {
+          "name": "TC 2.1.3 - Generate Key Invalid Developer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth_generate_key",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Test Key\", \"developer_id\": \"00000000-0000-0000-0000-000000000000\"}"
+            }
+          }
+        },
+        {
+          "name": "TC 2.1.4 - Generate Key Invalid Rate Limit",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth_generate_key",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Test Key\", \"rate_limit\": 6000}"
+            }
+          }
+        },
+        {
+          "name": "TC 2.2.1 - List Keys for Developer",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth_keys?developer_id={{developer_id}}"
+          }
+        },
+        {
+          "name": "TC 2.3.1 - Revoke API Key",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/auth_revoke_key?key_id={{api_key_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Developer Profile",
+      "item": [
+        {
+          "name": "TC 3.1.1 - Register Valid Developer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/developers_register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"advanced@example.com\", \"name\": \"Advanced Developer\", \"skills\": [\"TypeScript\", \"React\", \"Node.js\", \"AI/ML\"], \"experience_level\": \"advanced\", \"interests\": [\"AI\", \"Backend\", \"SaaS\"], \"location\": \"San Francisco, CA\", \"willing_to_relocate\": false, \"looking_for\": [\"hackathons\", \"jobs\"]}"
+            }
+          }
+        },
+        {
+          "name": "TC 3.1.2 - Register Beginner Developer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/developers_register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"beginner@example.com\", \"name\": \"Beginner Developer\", \"skills\": [\"JavaScript\", \"HTML\", \"CSS\"], \"experience_level\": \"beginner\", \"interests\": [\"Web Development\", \"Frontend\"], \"location\": \"Remote\", \"looking_for\": [\"learning_resource\", \"hackathons\"]}"
+            }
+          }
+        },
+        {
+          "name": "TC 3.1.3 - Register Expert Developer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/developers_register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"expert@example.com\", \"name\": \"Expert Developer\", \"skills\": [\"Python\", \"TensorFlow\", \"PyTorch\", \"MLOps\"], \"experience_level\": \"expert\", \"interests\": [\"AI\", \"Machine Learning\", \"Data Science\"], \"location\": \"Seattle, WA\", \"willing_to_relocate\": true, \"looking_for\": [\"jobs\", \"grants\"]}"
+            }
+          }
+        },
+        {
+          "name": "TC 3.1.4 - Duplicate Email (Should Fail)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/developers_register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"advanced@example.com\", \"name\": \"Another\", \"skills\": [\"Python\"], \"experience_level\": \"beginner\", \"interests\": [\"AI\"]}"
+            }
+          }
+        },
+        {
+          "name": "TC 3.1.5 - Empty Skills (Should Fail)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/developers_register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test99@example.com\", \"name\": \"Test\", \"skills\": [], \"experience_level\": \"beginner\", \"interests\": [\"AI\"]}"
+            }
+          }
+        },
+        {
+          "name": "TC 3.2.1 - Get Developer",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/developers_get?developer_id={{developer_id}}"
+          }
+        },
+        {
+          "name": "TC 3.2.2 - Get Non-existent Developer",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/developers_get?developer_id=00000000-0000-0000-0000-000000000000"
+          }
+        },
+        {
+          "name": "TC 3.3.1 - Update Single Field",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/developers_update",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"developer_id\": \"{{developer_id}}\", \"name\": \"Updated Name\"}"
+            }
+          }
+        },
+        {
+          "name": "TC 3.3.2 - Update Multiple Fields",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/developers_update",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"developer_id\": \"{{developer_id}}\", \"skills\": [\"TypeScript\", \"React\", \"Vue\", \"Next.js\"], \"location\": \"New York, NY\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Opportunity Search",
+      "item": [
+        {
+          "name": "TC 4.1.1 - Basic Search",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search"
+          }
+        },
+        {
+          "name": "TC 4.1.2 - Filter by Type",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?type=hackathon,job"
+          }
+        },
+        {
+          "name": "TC 4.1.3 - Filter by Skills",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?skills=TypeScript,React"
+          }
+        },
+        {
+          "name": "TC 4.1.4 - Filter by Experience",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?experience_level=advanced"
+          }
+        },
+        {
+          "name": "TC 4.1.5 - Filter by Location",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?location=Remote"
+          }
+        },
+        {
+          "name": "TC 4.1.6 - Remote Only",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?remote_only=true"
+          }
+        },
+        {
+          "name": "TC 4.1.8 - Smart Matching",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?developer_id={{developer_id}}&limit=5"
+          }
+        },
+        {
+          "name": "TC 4.1.9 - Sort by Deadline",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?sort_by=deadline"
+          }
+        },
+        {
+          "name": "TC 4.1.10 - Sort by Created",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?sort_by=created_at"
+          }
+        },
+        {
+          "name": "TC 4.1.11 - Pagination",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?limit=10&offset=10"
+          }
+        },
+        {
+          "name": "TC 4.1.12 - Multiple Filters",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?type=hackathon&skills=Python&remote_only=true"
+          }
+        },
+        {
+          "name": "TC 4.2.1 - Get Opportunity",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_get?opportunity_id={{opportunity_id}}"
+          }
+        },
+        {
+          "name": "TC 4.2.3 - Get Non-existent Opportunity",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_get?opportunity_id=00000000-0000-0000-0000-000000000000"
+          }
+        },
+        {
+          "name": "TC 4.3.1 - Get Matching Opportunities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_matching?developer_id={{developer_id}}"
+          }
+        },
+        {
+          "name": "TC 4.3.3 - Custom Min Score",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_matching?developer_id={{developer_id}}&min_match_score=30"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Analytics & Tracking",
+      "item": [
+        {
+          "name": "TC 6.1.1 - Track View Action",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/matches_track",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"developer_id\": \"{{developer_id}}\", \"opportunity_id\": \"{{opportunity_id}}\", \"action\": \"viewed\"}"
+            }
+          }
+        },
+        {
+          "name": "TC 6.1.3 - Track Apply Action",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/matches_track",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"developer_id\": \"{{developer_id}}\", \"opportunity_id\": \"{{opportunity_id}}\", \"action\": \"applied\"}"
+            }
+          }
+        },
+        {
+          "name": "TC 6.2.1 - Top Opportunities (Week)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics_top_opportunities"
+          }
+        },
+        {
+          "name": "TC 6.2.2 - Top Opportunities (Day)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics_top_opportunities?period=day"
+          }
+        },
+        {
+          "name": "TC 6.2.4 - Top Opportunities by Type",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/analytics_top_opportunities?type=hackathon"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Bulk Operations",
+      "item": [
+        {
+          "name": "TC 7.1.1 - Bulk Ingest Valid",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/opportunities_bulk_ingest",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"source\": \"manual\", \"opportunities\": [{\"title\": \"Test Hackathon\", \"type\": \"hackathon\", \"description\": \"Test description\", \"required_skills\": [\"Python\"], \"experience_level_required\": \"intermediate\", \"category\": [\"AI\"], \"location\": \"Remote\", \"remote_eligible\": true, \"deadline\": \"2025-12-31T23:59:59Z\", \"prize_pool\": 5000, \"application_url\": \"https://example.com\"}]}"
+            }
+          }
+        },
+        {
+          "name": "TC 7.1.5 - Bulk Ingest Empty (Should Fail)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/opportunities_bulk_ingest",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"source\": \"manual\", \"opportunities\": []}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Error Handling",
+      "item": [
+        {
+          "name": "TC 8.1.1 - Invalid UUID Format",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/developers_get?developer_id=invalid-uuid"
+          }
+        },
+        {
+          "name": "TC 8.1.3 - Invalid Email",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/developers_register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"not-an-email\", \"name\": \"Test\", \"skills\": [\"JS\"], \"experience_level\": \"beginner\", \"interests\": [\"AI\"]}"
+            }
+          }
+        },
+        {
+          "name": "TC 8.1.5 - Exceeding Max Limit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?limit=200"
+          }
+        },
+        {
+          "name": "TC 8.2.5 - No Matching Results",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities_search?skills=NonExistentSkill123"
+          }
+        }
+      ]
+    }
+  ]
+}

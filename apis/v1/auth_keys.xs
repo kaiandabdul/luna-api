@@ -17,12 +17,29 @@ query auth_keys verb=GET {
       error = "Developer not found"
     }
   
-    // Get all API keys for this developer
+    // Get all API keys for this developer (filter revoked in code)
     db.query api_keys {
-      where = $db.api_keys.developer_id == $input.developer_id && $db.api_keys.revoked_at == null
+      where = $db.api_keys.developer_id == $input.developer_id
       sort = {api_keys.created_at: "desc"}
       return = {type: "list"}
-    } as $api_keys
+    } as $all_keys
+  
+    // Filter out revoked keys
+    var $api_keys {
+      value = []
+    }
+  
+    foreach ($all_keys) {
+      each as $key {
+        conditional {
+          if ($key.revoked_at == null) {
+            array.push $api_keys {
+              value = $key
+            }
+          }
+        }
+      }
+    }
   
     // Map keys to response format using foreach (hide key_hash)
     var $keys_response {

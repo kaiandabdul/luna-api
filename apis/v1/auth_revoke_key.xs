@@ -3,14 +3,10 @@ query auth_revoke_key verb=DELETE {
   input {
     // ID of the API key to revoke
     uuid key_id
-  
-    // Optional developer ID for ownership verification
-    uuid developer_id?
   }
 
   stack {
     // Get the API key
-    // Get API key record
     db.get api_keys {
       field_name = "id"
       field_value = $input.key_id
@@ -21,23 +17,25 @@ query auth_revoke_key verb=DELETE {
       error = "API key not found"
     }
   
-    precondition ($api_key.revoked_at == null) {
-      error_type = "inputerror"
-      error = "API key is already revoked"
+    // Check if already revoked - handle null comparison in code
+    var $is_revoked {
+      value = false
     }
   
-    // If developer_id provided, verify ownership
     conditional {
-      if ($input.developer_id != null) {
-        precondition ($api_key.developer_id == $input.developer_id) {
-          error_type = "accessdenied"
-          error = "You do not have permission to revoke this API key"
+      if ($api_key.revoked_at != null && $api_key.revoked_at != 0) {
+        var.update $is_revoked {
+          value = true
         }
       }
     }
   
+    precondition ($is_revoked == false) {
+      error_type = "inputerror"
+      error = "API key is already revoked"
+    }
+  
     // Revoke the key by setting revoked_at
-    // Mark API key as revoked
     db.edit api_keys {
       field_name = "id"
       field_value = $input.key_id
