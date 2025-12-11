@@ -1,0 +1,12 @@
+{
+  "instanceName": "xmsx-hkkx-nz6p",
+  "workspaceName": "Abdul",
+  "workspaceId": 1,
+  "branch": "v1",
+  "paths": {
+    "functions": "functions",
+    "tables": "tables",
+    "apis": "apis",
+    "tasks": "tasks"
+  }
+}
