@@ -13,13 +13,13 @@ This is a condensed guide for quickly testing the Luna API. For comprehensive te
 2. **Seed sample data**
 
    ```bash
-   POST /v1/admin_seed
+   POST /api:v1/admin_seed
    Body: {"clear_existing": true}
    ```
 
 3. **Generate test API key**
    ```bash
-   POST /v1/auth_generate_key
+   POST /api:v1/auth_generate_key
    Body: {"name": "Test Key", "rate_limit": 1000}
    # Save the api_key from response
    ```
@@ -47,14 +47,16 @@ All endpoints are in the `v1` API group with prefixed names to maintain logical 
   - `matches_track` - Track view/apply actions
   - `analytics_top_opportunities` - Get top opportunities
 
-All endpoints are accessed using the `/v1/` prefix followed by the endpoint name.
+All endpoints are accessed using the `/api:v1/` prefix followed by the endpoint name (note the colon, not slash).
 
 ### URL Path Format
 
 **Important**: Always use **forward slashes** (`/`) in API URLs, not backslashes (`\`).
 
-✅ **Correct**: `POST /v1/admin_seed` or `https://your-workspace.xano.io/api/v1/admin_seed`  
-❌ **Incorrect**: `v1\admin_seed` or `v1\\admin_seed`
+✅ **Correct**: `POST /api:v1/admin_seed` or `https://your-workspace.xano.io/api:v1/admin_seed`  
+❌ **Incorrect**: `/api/v1/admin_seed` or `v1\\admin_seed`
+
+**Note**: Xano uses a **colon (`:`)** to separate the API group, not a slash (`/`).
 
 The error `"Invalid api query: v1\\admin\\seed"` occurred because Xano doesn't support nested API groups. Endpoints in subfolders create separate API groups instead of nested ones.
 
@@ -64,18 +66,18 @@ The error `"Invalid api query: v1\\admin\\seed"` occurred because Xano doesn't s
 
 ```bash
 # 1. Seed opportunities
-curl -X POST "https://your-workspace.xano.io/api/v1/admin_seed" \
+curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/admin_seed" \
   -H "Content-Type: application/json" \
   -d '{"clear_existing": true}'
 
 # 2. Generate API key
-curl -X POST "https://your-workspace.xano.io/api/v1/auth_generate_key" \
+curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/auth_generate_key" \
   -H "Content-Type: application/json" \
   -d '{"name": "Test Key", "rate_limit": 1000}'
 # Save API_KEY from response
 
 # 3. Register test developer
-curl -X POST "https://your-workspace.xano.io/api/v1/developers_register" \
+curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register" \
   -H "Content-Type: application/json" \
   -d '{
     "email": "test@example.com",
@@ -95,7 +97,7 @@ curl -X POST "https://your-workspace.xano.io/api/v1/developers_register" \
 #### Test 2.1: Search Opportunities
 
 ```bash
-curl "https://your-workspace.xano.io/api/v1/opportunities_search?limit=5"
+curl "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?limit=5"
 ```
 
 ✅ **Expected**: Returns 5 opportunities with all fields
@@ -103,7 +105,7 @@ curl "https://your-workspace.xano.io/api/v1/opportunities_search?limit=5"
 #### Test 2.2: Search with Filters
 
 ```bash
-curl "https://your-workspace.xano.io/api/v1/opportunities_search?type=hackathon&skills=Python&limit=5"
+curl "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?type=hackathon&skills=Python&limit=5"
 ```
 
 ✅ **Expected**: Only Python hackathons returned
@@ -111,7 +113,7 @@ curl "https://your-workspace.xano.io/api/v1/opportunities_search?type=hackathon&
 #### Test 2.3: Search with Smart Matching
 
 ```bash
-curl "https://your-workspace.xano.io/api/v1/opportunities_search?developer_id=$DEVELOPER_ID&limit=5"
+curl "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_search?developer_id=$DEVELOPER_ID&limit=5"
 ```
 
 ✅ **Expected**: Each opportunity has `match_score` and `match_reasons`
@@ -119,7 +121,7 @@ curl "https://your-workspace.xano.io/api/v1/opportunities_search?developer_id=$D
 #### Test 2.4: Get Matching Opportunities
 
 ```bash
-curl "https://your-workspace.xano.io/api/v1/opportunities_matching?developer_id=$DEVELOPER_ID&limit=5"
+curl "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_matching?developer_id=$DEVELOPER_ID&limit=5"
 ```
 
 ✅ **Expected**: Opportunities sorted by match_score, all >= 50
@@ -127,7 +129,7 @@ curl "https://your-workspace.xano.io/api/v1/opportunities_matching?developer_id=
 #### Test 2.5: Get Developer Profile
 
 ```bash
-curl "https://your-workspace.xano.io/api/v1/developers_get?developer_id=$DEVELOPER_ID"
+curl "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_get?developer_id=$DEVELOPER_ID"
 ```
 
 ✅ **Expected**: Returns developer profile with all fields
@@ -135,7 +137,7 @@ curl "https://your-workspace.xano.io/api/v1/developers_get?developer_id=$DEVELOP
 #### Test 2.6: Update Developer
 
 ```bash
-curl -X PUT "https://your-workspace.xano.io/api/v1/developers_update" \
+curl -X PUT "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_update" \
   -H "Content-Type: application/json" \
   -d '{
     "developer_id": "$DEVELOPER_ID",
@@ -149,7 +151,7 @@ curl -X PUT "https://your-workspace.xano.io/api/v1/developers_update" \
 
 ```bash
 # Get an opportunity ID from search results first
-curl "https://your-workspace.xano.io/api/v1/opportunities_get?opportunity_id=$OPPORTUNITY_ID"
+curl "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_get?opportunity_id=$OPPORTUNITY_ID"
 ```
 
 ✅ **Expected**: Full opportunity details, `view_count` incremented
@@ -157,7 +159,7 @@ curl "https://your-workspace.xano.io/api/v1/opportunities_get?opportunity_id=$OP
 #### Test 2.8: Track View Action
 
 ```bash
-curl -X POST "https://your-workspace.xano.io/api/v1/matches_track" \
+curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/matches_track" \
   -H "Content-Type: application/json" \
   -d '{
     "developer_id": "$DEVELOPER_ID",
@@ -171,7 +173,7 @@ curl -X POST "https://your-workspace.xano.io/api/v1/matches_track" \
 #### Test 2.9: Track Apply Action
 
 ```bash
-curl -X POST "https://your-workspace.xano.io/api/v1/matches_track" \
+curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/matches_track" \
   -H "Content-Type: application/json" \
   -d '{
     "developer_id": "$DEVELOPER_ID",
@@ -185,7 +187,7 @@ curl -X POST "https://your-workspace.xano.io/api/v1/matches_track" \
 #### Test 2.10: Top Opportunities Analytics
 
 ```bash
-curl "https://your-workspace.xano.io/api/v1/analytics_top_opportunities?limit=5"
+curl "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/analytics_top_opportunities?limit=5"
 ```
 
 ✅ **Expected**: Top opportunities by engagement_score
@@ -195,7 +197,7 @@ curl "https://your-workspace.xano.io/api/v1/analytics_top_opportunities?limit=5"
 #### Test 3.1: Invalid Developer ID
 
 ```bash
-curl "https://your-workspace.xano.io/api/v1/developers_get?developer_id=invalid-uuid"
+curl "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_get?developer_id=invalid-uuid"
 ```
 
 ✅ **Expected**: 404 error with message
@@ -203,7 +205,7 @@ curl "https://your-workspace.xano.io/api/v1/developers_get?developer_id=invalid-
 #### Test 3.2: Duplicate Email Registration
 
 ```bash
-curl -X POST "https://your-workspace.xano.io/api/v1/developers_register" \
+curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register" \
   -H "Content-Type: application/json" \
   -d '{
     "email": "test@example.com",  # Same as before
@@ -219,7 +221,7 @@ curl -X POST "https://your-workspace.xano.io/api/v1/developers_register" \
 #### Test 3.3: Empty Skills Array
 
 ```bash
-curl -X POST "https://your-workspace.xano.io/api/v1/developers_register" \
+curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/developers_register" \
   -H "Content-Type: application/json" \
   -d '{
     "email": "test2@example.com",
@@ -273,7 +275,7 @@ Create a developer with 2/4 required skills:
 #### Test 5.1: Bulk Ingest
 
 ```bash
-curl -X POST "https://your-workspace.xano.io/api/v1/opportunities_bulk_ingest" \
+curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/opportunities_bulk_ingest" \
   -H "Content-Type: application/json" \
   -d '{
     "source": "manual",
@@ -412,20 +414,20 @@ If the error persists after pushing:
 
 The correct URL format should be:
 
-✅ **Correct**: `https://xmsx-hkkx-nz6p.n7e.xano.io/api/v1/admin_seed`
+✅ **Correct**: `https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/admin_seed`
 
 Key points:
 
+- Use **colon (`:`)** to separate API group: `/api:v1/` not `/api/v1/`
 - Use forward slashes (`/`) not backslashes (`\`)
-- Include `/api/` prefix
 - Use lowercase: `v1` not `V1` or `v_1`
 - Endpoint name uses underscore: `admin_seed` (matches query name)
-- No nested paths - all endpoints are directly under `/v1/`
+- No nested paths - all endpoints are directly under `/api:v1/`
 
 #### Step 6: Test with curl
 
 ```bash
-curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api/v1/admin_seed" \
+curl -X POST "https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/admin_seed" \
   -H "Content-Type: application/json" \
   -d '{"clear_existing": true}'
 ```

@@ -59,11 +59,18 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 #    - api_keys
 
 # 3. Seed sample opportunities
-# Call: POST /v1/admin/seed (or function.run "data/seed_opportunities")
+# Call: POST /api:v1/admin_seed (or function.run "data/seed_opportunities")
 
 # 4. Generate test API keys
-# Call: POST /v1/auth/generate-key
+# Call: POST /api:v1/auth_generate_key
 ```
+
+### Base URL Format
+
+**Important**: Xano uses a colon (`:`) to separate the API group, not a slash (`/`).
+
+- **Correct**: `https://xmsx-hkkx-nz6p.n7e.xano.io/api:v1/endpoint_name`
+- **Incorrect**: `https://xmsx-hkkx-nz6p.n7e.xano.io/api/v1/endpoint_name`
 
 ### 2. Test Data Preparation
 
@@ -179,7 +186,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 2.1: Generate API Key
 
-**Endpoint**: `POST /v1/auth/generate-key`
+**Endpoint**: `POST /api:v1/auth_generate_key`
 
 **Test Cases**:
 
@@ -272,13 +279,13 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 2.2: List API Keys
 
-**Endpoint**: `GET /v1/auth/keys?developer_id=<id>`
+**Endpoint**: `GET /api:v1/auth_keys?developer_id=<id>`
 
 **Test Cases**:
 
 #### TC 2.2.1: List Keys for Developer
 
-**Request**: `GET /v1/auth/keys?developer_id=<valid-id>`
+**Request**: `GET /api:v1/auth_keys?developer_id=<valid-id>`
 
 **Expected Response** (200):
 
@@ -308,7 +315,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 2.2.2: List Keys for Non-existent Developer
 
-**Request**: `GET /v1/auth/keys?developer_id=<invalid-id>`
+**Request**: `GET /api:v1/auth_keys?developer_id=<invalid-id>`
 
 **Expected Response** (404):
 
@@ -318,13 +325,13 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 2.3: Revoke API Key
 
-**Endpoint**: `DELETE /v1/auth/revoke-key?key_id=<id>`
+**Endpoint**: `DELETE /api:v1/auth_revoke_key?key_id=<id>`
 
 **Test Cases**:
 
 #### TC 2.3.1: Revoke Valid Key
 
-**Request**: `DELETE /v1/auth/revoke-key?key_id=<valid-key-id>`
+**Request**: `DELETE /api:v1/auth_revoke_key?key_id=<valid-key-id>`
 
 **Expected Response** (200):
 
@@ -345,7 +352,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 2.3.2: Revoke Already Revoked Key
 
-**Request**: `DELETE /v1/auth/revoke-key?key_id=<revoked-key-id>`
+**Request**: `DELETE /api:v1/auth_revoke_key?key_id=<revoked-key-id>`
 
 **Expected Response** (400):
 
@@ -355,7 +362,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 2.3.3: Revoke Non-existent Key
 
-**Request**: `DELETE /v1/auth/revoke-key?key_id=<invalid-id>`
+**Request**: `DELETE /api:v1/auth_revoke_key?key_id=<invalid-id>`
 
 **Expected Response** (404):
 
@@ -367,7 +374,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 3.1: Register Developer
 
-**Endpoint**: `POST /v1/developers/register`
+**Endpoint**: `POST /api:v1/developers_register`
 
 **Test Cases**:
 
@@ -481,13 +488,13 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 3.2: Get Developer
 
-**Endpoint**: `GET /v1/developers/{developer_id}`
+**Endpoint**: `GET /api:v1/developers_get?developer_id={developer_id}`
 
 **Test Cases**:
 
 #### TC 3.2.1: Get Valid Developer
 
-**Request**: `GET /v1/developers/<valid-id>`
+**Request**: `GET /api:v1/developers_get?developer_id=<valid-id>`
 
 **Expected Response** (200):
 
@@ -516,7 +523,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 3.2.2: Get Non-existent Developer
 
-**Request**: `GET /v1/developers/<invalid-id>`
+**Request**: `GET /api:v1/developers_get?developer_id=<invalid-id>`
 
 **Expected Response** (404):
 
@@ -526,7 +533,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 3.3: Update Developer
 
-**Endpoint**: `PUT /v1/developers/{developer_id}`
+**Endpoint**: `PUT /api:v1/developers_update`
 
 **Test Cases**:
 
@@ -595,7 +602,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 3.3.4: Update Non-existent Developer
 
-**Request**: `PUT /v1/developers/<invalid-id>`
+**Request**: `PUT /api:v1/developers_update` with `developer_id=<invalid-id>`
 
 **Expected Response** (404):
 
@@ -607,13 +614,13 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 4.1: Search Opportunities
 
-**Endpoint**: `GET /v1/opportunities/search`
+**Endpoint**: `GET /api:v1/opportunities_search`
 
 **Test Cases**:
 
 #### TC 4.1.1: Basic Search (No Filters)
 
-**Request**: `GET /v1/opportunities/search`
+**Request**: `GET /api:v1/opportunities_search`
 
 **Expected Response** (200):
 
@@ -638,7 +645,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.2: Filter by Type
 
-**Request**: `GET /v1/opportunities/search?type=hackathon,job`
+**Request**: `GET /api:v1/opportunities_search?type=hackathon,job`
 
 **Expected Response** (200):
 
@@ -649,7 +656,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.3: Filter by Skills
 
-**Request**: `GET /v1/opportunities/search?skills=TypeScript,React`
+**Request**: `GET /api:v1/opportunities_search?skills=TypeScript,React`
 
 **Expected Response** (200):
 
@@ -660,7 +667,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.4: Filter by Experience Level
 
-**Request**: `GET /v1/opportunities/search?experience_level=advanced`
+**Request**: `GET /api:v1/opportunities_search?experience_level=advanced`
 
 **Expected Response** (200):
 
@@ -671,7 +678,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.5: Filter by Location
 
-**Request**: `GET /v1/opportunities/search?location=Remote`
+**Request**: `GET /api:v1/opportunities_search?location=Remote`
 
 **Expected Response** (200):
 
@@ -683,7 +690,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.6: Filter by Remote Only
 
-**Request**: `GET /v1/opportunities/search?remote_only=true`
+**Request**: `GET /api:v1/opportunities_search?remote_only=true`
 
 **Expected Response** (200):
 
@@ -693,7 +700,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.7: Filter by Deadline Range
 
-**Request**: `GET /v1/opportunities/search?deadline_after=2025-12-10&deadline_before=2025-12-31`
+**Request**: `GET /api:v1/opportunities_search?deadline_after=2025-12-10&deadline_before=2025-12-31`
 
 **Expected Response** (200):
 
@@ -704,7 +711,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.8: Search with Developer ID (Smart Matching)
 
-**Request**: `GET /v1/opportunities/search?developer_id=<valid-id>`
+**Request**: `GET /api:v1/opportunities_search?developer_id=<valid-id>`
 
 **Expected Response** (200):
 
@@ -722,7 +729,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.9: Sort by Deadline
 
-**Request**: `GET /v1/opportunities/search?sort_by=deadline`
+**Request**: `GET /api:v1/opportunities_search?sort_by=deadline`
 
 **Expected Response** (200):
 
@@ -733,7 +740,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.10: Sort by Created At
 
-**Request**: `GET /v1/opportunities/search?sort_by=created_at`
+**Request**: `GET /api:v1/opportunities_search?sort_by=created_at`
 
 **Expected Response** (200):
 
@@ -743,7 +750,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.11: Pagination
 
-**Request**: `GET /v1/opportunities/search?limit=10&offset=10`
+**Request**: `GET /api:v1/opportunities_search?limit=10&offset=10`
 
 **Expected Response** (200):
 
@@ -755,7 +762,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.1.12: Multiple Filters Combined
 
-**Request**: `GET /v1/opportunities/search?type=hackathon&skills=Python&experience_level=intermediate&remote_only=true`
+**Request**: `GET /api:v1/opportunities_search?type=hackathon&skills=Python&experience_level=intermediate&remote_only=true`
 
 **Expected Response** (200):
 
@@ -766,13 +773,13 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 4.2: Get Opportunity
 
-**Endpoint**: `GET /v1/opportunities/{opportunity_id}`
+**Endpoint**: `GET /api:v1/opportunities_get?opportunity_id={opportunity_id}`
 
 **Test Cases**:
 
 #### TC 4.2.1: Get Valid Opportunity
 
-**Request**: `GET /v1/opportunities/<valid-id>`
+**Request**: `GET /api:v1/opportunities_get?opportunity_id=<valid-id>`
 
 **Expected Response** (200):
 
@@ -807,7 +814,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.2.2: Get Opportunity Without Incrementing Views
 
-**Request**: `GET /v1/opportunities/<id>?increment_views=false`
+**Request**: `GET /api:v1/opportunities_get?opportunity_id=<id>&increment_views=false`
 
 **Expected Response** (200):
 
@@ -817,7 +824,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.2.3: Get Non-existent Opportunity
 
-**Request**: `GET /v1/opportunities/<invalid-id>`
+**Request**: `GET /api:v1/opportunities_get?opportunity_id=<invalid-id>`
 
 **Expected Response** (404):
 
@@ -827,13 +834,13 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 4.3: Get Matching Opportunities
 
-**Endpoint**: `GET /v1/opportunities/matching?developer_id=<id>`
+**Endpoint**: `GET /api:v1/opportunities_matching?developer_id=<id>`
 
 **Test Cases**:
 
 #### TC 4.3.1: Get Matches for Valid Developer
 
-**Request**: `GET /v1/opportunities/matching?developer_id=<valid-id>`
+**Request**: `GET /api:v1/opportunities_matching?developer_id=<valid-id>`
 
 **Expected Response** (200):
 
@@ -872,7 +879,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.3.2: Filter by Type
 
-**Request**: `GET /v1/opportunities/matching?developer_id=<id>&type=hackathon`
+**Request**: `GET /api:v1/opportunities_matching?developer_id=<id>&type=hackathon`
 
 **Expected Response** (200):
 
@@ -883,7 +890,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.3.3: Custom Minimum Match Score
 
-**Request**: `GET /v1/opportunities/matching?developer_id=<id>&min_match_score=70`
+**Request**: `GET /api:v1/opportunities_matching?developer_id=<id>&min_match_score=70`
 
 **Expected Response** (200):
 
@@ -893,7 +900,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.3.4: Pagination
 
-**Request**: `GET /v1/opportunities/matching?developer_id=<id>&limit=10&offset=0`
+**Request**: `GET /api:v1/opportunities_matching?developer_id=<id>&limit=10&offset=0`
 
 **Expected Response** (200):
 
@@ -903,7 +910,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 4.3.5: Non-existent Developer
 
-**Request**: `GET /v1/opportunities/matching?developer_id=<invalid-id>`
+**Request**: `GET /api:v1/opportunities_matching?developer_id=<invalid-id>`
 
 **Expected Response** (404):
 
@@ -1048,7 +1055,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 6.1: Track Match Action
 
-**Endpoint**: `POST /v1/matches/track`
+**Endpoint**: `POST /api:v1/matches_track`
 
 **Test Cases**:
 
@@ -1166,13 +1173,13 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 6.2: Top Opportunities Analytics
 
-**Endpoint**: `GET /v1/analytics/top-opportunities`
+**Endpoint**: `GET /api:v1/analytics_top_opportunities`
 
 **Test Cases**:
 
 #### TC 6.2.1: Get Top Opportunities (Default: Week)
 
-**Request**: `GET /v1/analytics/top-opportunities`
+**Request**: `GET /api:v1/analytics_top_opportunities`
 
 **Expected Response** (200):
 
@@ -1211,7 +1218,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 6.2.2: Filter by Period (Day)
 
-**Request**: `GET /v1/analytics/top-opportunities?period=day`
+**Request**: `GET /api:v1/analytics_top_opportunities?period=day`
 
 **Expected Response** (200):
 
@@ -1221,7 +1228,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 6.2.3: Filter by Period (Month)
 
-**Request**: `GET /v1/analytics/top-opportunities?period=month`
+**Request**: `GET /api:v1/analytics_top_opportunities?period=month`
 
 **Expected Response** (200):
 
@@ -1231,7 +1238,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 6.2.4: Filter by Type
 
-**Request**: `GET /v1/analytics/top-opportunities?type=hackathon`
+**Request**: `GET /api:v1/analytics_top_opportunities?type=hackathon`
 
 **Expected Response** (200):
 
@@ -1241,7 +1248,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 6.2.5: Custom Limit
 
-**Request**: `GET /v1/analytics/top-opportunities?limit=20`
+**Request**: `GET /api:v1/analytics_top_opportunities?limit=20`
 
 **Expected Response** (200):
 
@@ -1253,7 +1260,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 7.1: Seed Sample Opportunities
 
-**Endpoint**: `POST /v1/admin/seed`
+**Endpoint**: `POST /api:v1/admin_seed`
 
 **Test Cases**:
 
@@ -1305,7 +1312,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 7.1.3: Verify Seeded Data
 
-**Request**: `GET /v1/opportunities/search`
+**Request**: `GET /api:v1/opportunities_search`
 
 **Expected Response** (200):
 
@@ -1319,7 +1326,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 ### Test 8.1: Bulk Ingest Opportunities
 
-**Endpoint**: `POST /v1/opportunities/bulk-ingest`
+**Endpoint**: `POST /api:v1/opportunities_bulk_ingest`
 
 **Test Cases**:
 
@@ -1536,7 +1543,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 8.1.5: Exceeding Max Values
 
-**Request**: `GET /v1/opportunities/search?limit=200`
+**Request**: `GET /api:v1/opportunities_search?limit=200`
 
 **Expected Response** (400):
 
@@ -1599,7 +1606,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 8.2.4: Expired Opportunities
 
-**Request**: `GET /v1/opportunities/search`
+**Request**: `GET /api:v1/opportunities_search`
 
 **Expected Response** (200):
 
@@ -1610,7 +1617,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 8.2.5: No Matching Opportunities
 
-**Request**: `GET /v1/opportunities/search?skills=NonExistentSkill`
+**Request**: `GET /api:v1/opportunities_search?skills=NonExistentSkill`
 
 **Expected Response** (200):
 
@@ -1670,7 +1677,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 11.1.1: Search Performance
 
-**Request**: `GET /v1/opportunities/search` (with 28 opportunities)
+**Request**: `GET /api:v1/opportunities_search` (with 28 opportunities)
 
 **Expected Result**:
 
@@ -1680,7 +1687,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 10.1.2: Matching Performance
 
-**Request**: `GET /v1/opportunities/matching?developer_id=<id>` (28 opportunities)
+**Request**: `GET /api:v1/opportunities_matching?developer_id=<id>` (28 opportunities)
 
 **Expected Result**:
 
@@ -1690,7 +1697,7 @@ This test plan validates the complete Developer Opportunity Aggregator API imple
 
 #### TC 11.1.3: Bulk Ingest Performance
 
-**Request**: `POST /v1/opportunities/bulk-ingest` (50 opportunities)
+**Request**: `POST /api:v1/opportunities_bulk_ingest` (50 opportunities)
 
 **Expected Result**:
 
