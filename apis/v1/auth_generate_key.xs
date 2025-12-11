@@ -40,12 +40,16 @@ query auth_generate_key verb=POST {
       }
     }
   
-    // Store the API key
-    // Create new API key record
+    // Ensure developer_id is null if empty/not provided (prevents empty string to UUID error)
+    var $safe_developer_id {
+      value = $input.developer_id|first_notempty:null
+    }
+  
+    // Store the API key - developer_id can be null for public keys
     db.add api_keys {
       data = {
         key_hash    : $hashed_key
-        developer_id: $input.developer_id
+        developer_id: $safe_developer_id
         name        : $input.name
         rate_limit  : $input.rate_limit
         created_at  : "now"
