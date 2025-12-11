@@ -1,59 +1,54 @@
-table "developers" {
-  description = "Stores developer profiles for matching opportunities"
+// Stores developer profiles for matching opportunities
+table developers {
   auth = false
-  schema {
-    uuid id {
-      description = "Unique identifier for the developer"
-    }
 
+  schema {
+    // Unique identifier for the developer
+    uuid id
+  
+    // Developer's email address
     email email filters=trim|lower {
-      description = "Developer's email address"
       sensitive = true
     }
-
-    text name filters=trim {
-      description = "Developer's full name"
-    }
-
-    text[] skills {
-      description = "Array of skills - e.g., TypeScript, React, AI/ML, DevOps"
-    }
-
+  
+    // Developer's full name
+    text name filters=trim
+  
+    // Array of skills - e.g., TypeScript, React, AI/ML, DevOps
+    text[] skills
+  
+    // Developer's experience level
     enum experience_level {
       values = ["beginner", "intermediate", "advanced", "expert"]
-      description = "Developer's experience level"
     }
-
-    text[] interests {
-      description = "Array of interests - e.g., AI, Backend, SaaS, Mobile"
-    }
-
-    text location? filters=trim {
-      description = "Developer's location - e.g., San Francisco, CA or Remote"
-    }
-
-    bool willing_to_relocate?=0 {
-      description = "Whether developer is willing to relocate for opportunities"
-    }
-
-    text[] looking_for {
-      description = "Types of opportunities developer is looking for - e.g., hackathons, jobs, grants, learning"
-    }
-
-    timestamp created_at?=now {
-      description = "Timestamp when the profile was created"
-    }
-
-    timestamp updated_at?=now {
-      description = "Timestamp when the profile was last updated"
-    }
+  
+    // Array of interests - e.g., AI, Backend, SaaS, Mobile
+    text[] interests
+  
+    // Developer's location - e.g., San Francisco, CA or Remote
+    text location? filters=trim
+  
+    // Whether developer is willing to relocate for opportunities
+    bool willing_to_relocate?
+  
+    // Types of opportunities developer is looking for - e.g., hackathons, jobs, grants, learning
+    text[] looking_for
+  
+    // Timestamp when the profile was created
+    timestamp created_at?=now
+  
+    // Timestamp when the profile was last updated
+    timestamp updated_at?=now
   }
 
   index = [
     {type: "primary", field: [{name: "id"}]}
     {type: "btree|unique", field: [{name: "email", op: "asc"}]}
     {type: "gin", field: [{name: "skills"}]}
-    {type: "btree", field: [{name: "experience_level", op: "asc"}]}
+    {
+      type : "btree"
+      field: [{name: "experience_level", op: "asc"}]
+    }
     {type: "gin", field: [{name: "interests"}]}
     {type: "btree", field: [{name: "created_at", op: "desc"}]}
   ]

@@ -1,91 +1,99 @@
-table "opportunities" {
-  description = "Stores all opportunities including hackathons, jobs, grants, scholarships, and learning resources"
+// Stores all opportunities including hackathons, jobs, grants, scholarships, and learning resources
+table opportunities {
   auth = false
+
   schema {
-    uuid id {
-      description = "Unique identifier for the opportunity"
-    }
-
-    text title filters=trim {
-      description = "Title of the opportunity"
-    }
-
+    // Unique identifier for the opportunity
+    uuid id
+  
+    // Title of the opportunity
+    text title filters=trim
+  
+    // Type of opportunity
     enum type {
-      values = ["hackathon", "job", "grant", "scholarship", "learning_resource", "competition"]
-      description = "Type of opportunity"
+      values = [
+        "hackathon"
+        "job"
+        "grant"
+        "scholarship"
+        "learning_resource"
+        "competition"
+      ]
+    
     }
-
-    text description filters=trim {
-      description = "Detailed description of the opportunity"
-    }
-
-    text[] required_skills {
-      description = "Array of required skills for the opportunity"
-    }
-
+  
+    // Detailed description of the opportunity
+    text description filters=trim
+  
+    // Array of required skills for the opportunity
+    text[] required_skills
+  
+    // Minimum experience level required
     enum experience_level_required {
       values = ["beginner", "intermediate", "advanced", "expert", "any"]
-      description = "Minimum experience level required"
     }
-
-    text[] category {
-      description = "Categories the opportunity belongs to - e.g., AI, Backend, Web3"
-    }
-
-    text location? filters=trim {
-      description = "Location of the opportunity - e.g., Remote, New York, NY"
-    }
-
-    bool remote_eligible?=0 {
-      description = "Whether the opportunity allows remote participation"
-    }
-
-    timestamp deadline? {
-      description = "Application or registration deadline"
-    }
-
-    decimal prize_pool? filters=min:0 {
-      description = "Prize pool amount if applicable (nullable)"
-    }
-
-    text application_url filters=trim {
-      description = "URL to apply or learn more about the opportunity"
-    }
-
+  
+    // Categories the opportunity belongs to - e.g., AI, Backend, Web3
+    text[] category
+  
+    // Location of the opportunity - e.g., Remote, New York, NY
+    text location? filters=trim
+  
+    // Whether the opportunity allows remote participation
+    bool remote_eligible?
+  
+    // Application or registration deadline
+    timestamp deadline?
+  
+    // Prize pool amount if applicable (nullable)
+    decimal prize_pool? filters=min:0
+  
+    // URL to apply or learn more about the opportunity
+    text application_url filters=trim
+  
+    // Source of the opportunity data
     enum source {
-      values = ["dev_community", "twitter_hackathons", "github_jobs", "producthunt", "external_api", "manual"]
-      description = "Source of the opportunity data"
+      values = [
+        "dev_community"
+        "twitter_hackathons"
+        "github_jobs"
+        "producthunt"
+        "external_api"
+        "manual"
+      ]
+    
     }
-
-    int view_count?=0 filters=min:0 {
-      description = "Number of times this opportunity has been viewed"
-    }
-
-    int application_count?=0 filters=min:0 {
-      description = "Number of applications/clicks to apply"
-    }
-
-    timestamp created_at?=now {
-      description = "Timestamp when the opportunity was added"
-    }
-
-    timestamp updated_at?=now {
-      description = "Timestamp when the opportunity was last updated"
-    }
-
-    timestamp expires_at? {
-      description = "Timestamp when the opportunity should be archived"
-    }
+  
+    // Number of times this opportunity has been viewed
+    int view_count? filters=min:0
+  
+    // Number of applications/clicks to apply
+    int application_count? filters=min:0
+  
+    // Timestamp when the opportunity was added
+    timestamp created_at?=now
+  
+    // Timestamp when the opportunity was last updated
+    timestamp updated_at?=now
+  
+    // Timestamp when the opportunity should be archived
+    timestamp expires_at?
   }
 
   index = [
     {type: "primary", field: [{name: "id"}]}
     {type: "btree", field: [{name: "type", op: "asc"}]}
     {type: "gin", field: [{name: "required_skills"}]}
-    {type: "btree", field: [{name: "experience_level_required", op: "asc"}]}
+    {
+      type : "btree"
+      field: [{name: "experience_level_required", op: "asc"}]
+    }
     {type: "gin", field: [{name: "category"}]}
     {type: "btree", field: [{name: "deadline", op: "asc"}]}
-    {type: "btree", field: [{name: "remote_eligible", op: "asc"}]}
+    {
+      type : "btree"
+      field: [{name: "remote_eligible", op: "asc"}]
+    }
     {type: "btree", field: [{name: "source", op: "asc"}]}
     {type: "btree", field: [{name: "created_at", op: "desc"}]}
     {type: "btree", field: [{name: "expires_at", op: "asc"}]}

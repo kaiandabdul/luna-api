@@ -1,40 +1,35 @@
-table "matches" {
-  description = "Tracks which developers have been matched with which opportunities for analytics and audit"
+// Tracks which developers have been matched with which opportunities for analytics and audit
+table matches {
   auth = false
-  schema {
-    uuid id {
-      description = "Unique identifier for the match record"
-    }
 
+  schema {
+    // Unique identifier for the match record
+    uuid id
+  
+    // ID of the developer
     uuid developer_id {
       table = "developers"
-      description = "ID of the developer"
     }
-
+  
+    // ID of the opportunity
     uuid opportunity_id {
       table = "opportunities"
-      description = "ID of the opportunity"
     }
-
-    decimal match_score filters=min:0|max:100 {
-      description = "Match score between 0-100"
-    }
-
-    text[] reason_matched {
-      description = "Array of reasons explaining why this opportunity matched - e.g., Matches 5/6 required skills"
-    }
-
-    timestamp viewed_at? {
-      description = "Timestamp when the developer viewed this opportunity"
-    }
-
-    timestamp applied_at? {
-      description = "Timestamp when the developer applied to this opportunity (nullable)"
-    }
-
-    timestamp created_at?=now {
-      description = "Timestamp when the match was created"
-    }
+  
+    // Match score between 0-100
+    decimal match_score filters=min:0|max:100
+  
+    // Array of reasons explaining why this opportunity matched - e.g., Matches 5/6 required skills
+    text[] reason_matched
+  
+    // Timestamp when the developer viewed this opportunity
+    timestamp viewed_at?
+  
+    // Timestamp when the developer applied to this opportunity (nullable)
+    timestamp applied_at?
+  
+    // Timestamp when the match was created
+    timestamp created_at?=now
   }
 
   index = [
@@ -44,8 +39,11 @@ table "matches" {
     {type: "btree", field: [{name: "match_score", op: "desc"}]}
     {type: "btree", field: [{name: "created_at", op: "desc"}]}
     {
-      type: "btree|unique"
-      field: [{name: "developer_id", op: "asc"}, {name: "opportunity_id", op: "asc"}]
+      type : "btree|unique"
+      field: [
+        {name: "developer_id", op: "asc"}
+        {name: "opportunity_id", op: "asc"}
+      ]
     }
   ]
 }

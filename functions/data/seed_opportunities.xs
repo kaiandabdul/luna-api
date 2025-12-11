@@ -1,41 +1,40 @@
+// Seeds the database with sample opportunities for demo purposes. Includes hackathons, jobs, grants, scholarships, and learning resources.
 function "data/seed_opportunities" {
-  description = "Seeds the database with sample opportunities for demo purposes. Includes hackathons, jobs, grants, scholarships, and learning resources."
-
   input {
-    bool clear_existing?=0 {
-      description = "If true, deletes all existing opportunities before seeding"
-    }
+    // If true, deletes all existing opportunities before seeding
+    bool clear_existing?
   }
 
   stack {
+    // Number of opportunities seeded
     var $seeded_count {
       value = 0
-      description = "Number of opportunities seeded"
     }
-
+  
     // Clear existing if requested
     conditional {
-      if ($input.clear_existing == true) {
-        db.query "opportunities" {
+      if ($input.clear_existing) {
+        db.query opportunities {
           return = {type: "list"}
         } as $existing_opps
-
+      
         foreach ($existing_opps) {
           each as $opp {
-            db.del "opportunities" {
+            db.del opportunities {
               field_name = "id"
               field_value = $opp.id
             }
           }
         }
-
+      
         debug.log {
           value = "Cleared " ~ ($existing_opps|count) ~ " existing opportunities"
         }
       }
     }
-
+  
     // Sample Opportunities Data
+    // Sample opportunities data
     var $sample_opportunities {
       value = [
         // HACKATHONS (6)
@@ -123,7 +122,7 @@ function "data/seed_opportunities" {
           application_url: "https://example.com/mobile-madness",
           source: "manual"
         },
-
+      
         // JOBS (6)
         {
           title: "Senior Backend Engineer - Remote",
@@ -209,7 +208,7 @@ function "data/seed_opportunities" {
           application_url: "https://example.com/jobs/ios-health",
           source: "manual"
         },
-
+      
         // GRANTS (4)
         {
           title: "Open Source Developer Grant",
@@ -267,7 +266,7 @@ function "data/seed_opportunities" {
           application_url: "https://example.com/grants/climate-accelerator",
           source: "manual"
         },
-
+      
         // SCHOLARSHIPS (4)
         {
           title: "Google Developer Scholarship",
@@ -325,7 +324,7 @@ function "data/seed_opportunities" {
           application_url: "https://example.com/scholarships/data-science",
           source: "manual"
         },
-
+      
         // LEARNING RESOURCES (4)
         {
           title: "Free React Masterclass",
@@ -383,7 +382,7 @@ function "data/seed_opportunities" {
           application_url: "https://example.com/learn/ai-ml-bootcamp",
           source: "manual"
         },
-
+      
         // COMPETITIONS (4)
         {
           title: "Kaggle Machine Learning Competition",
@@ -442,40 +441,39 @@ function "data/seed_opportunities" {
           source: "manual"
         }
       ]
-      description = "Sample opportunities data"
     }
-
+  
     // Insert each opportunity
     foreach ($sample_opportunities) {
       each as $opp {
         try_catch {
           try {
-            db.add "opportunities" {
+            db.add opportunities {
               data = {
-                title: $opp.title,
-                type: $opp.type,
-                description: $opp.description,
-                required_skills: $opp.required_skills,
-                experience_level_required: $opp.experience_level_required,
-                category: $opp.category,
-                location: $opp.location,
-                remote_eligible: $opp.remote_eligible,
-                deadline: $opp.deadline,
-                prize_pool: $opp.prize_pool,
-                application_url: $opp.application_url,
-                source: $opp.source,
-                view_count: 0,
-                application_count: 0,
-                created_at: "now",
-                updated_at: "now"
+                title                    : $opp.title
+                type                     : $opp.type
+                description              : $opp.description
+                required_skills          : $opp.required_skills
+                experience_level_required: $opp.experience_level_required
+                category                 : $opp.category
+                location                 : $opp.location
+                remote_eligible          : $opp.remote_eligible
+                deadline                 : $opp.deadline
+                prize_pool               : $opp.prize_pool
+                application_url          : $opp.application_url
+                source                   : $opp.source
+                view_count               : 0
+                application_count        : 0
+                created_at               : "now"
+                updated_at               : "now"
               }
             } as $new_opp
-
+          
             math.add $seeded_count {
               value = 1
             }
           }
-
+        
           catch {
             debug.log {
               value = "Failed to seed: " ~ $opp.title ~ " - " ~ $error.message
@@ -484,15 +482,15 @@ function "data/seed_opportunities" {
         }
       }
     }
-
+  
     debug.log {
       value = "Seeded " ~ $seeded_count ~ " opportunities"
     }
   }
 
   response = {
-    success: true,
-    seeded_count: $seeded_count,
-    message: "Successfully seeded " ~ $seeded_count ~ " sample opportunities"
+    success     : true
+    seeded_count: $seeded_count
+    message     : "Successfully seeded " ~ $seeded_count ~ " sample opportunities"
   }
 }

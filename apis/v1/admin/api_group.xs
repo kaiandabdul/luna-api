@@ -1,3 +1,3 @@
-api_group "v1" {
-  canonical = "v_1"
+api_group admin {
+  canonical = "admin"
 }
